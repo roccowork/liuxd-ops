@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liu Xiaodong (刘晓东) · Cloud Infrastructure Engineer</title>
+<title>Liu Xiaodong · Cloud Infrastructure Engineer</title>
 <meta name="description" content="Cloud Infrastructure Engineer with 11 years in Enterprise Networking & Linux. AWS, Terraform, Kubernetes GitOps, Web3 RPC Observatory, and Incident Postmortems.">
 <link rel="canonical" href="https://liuxd.dev/">
 <meta property="og:type" content="profile">
@@ -22,8 +22,8 @@
   --gold: #d2b17a;
   --gold-dim: rgba(210, 177, 122, 0.35);
   --ok: #4fc3a1;
-  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Consolas, monospace;
 }
 * { box-sizing: border-box; }
@@ -52,17 +52,16 @@ body::before {
 }
 ::selection { background: var(--gold); color: var(--bg); }
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
 
 .card {
   position: relative; width: 100%; max-width: 640px;
-  padding: 56px 56px 44px;
+  padding: 52px 56px 44px;
   background: linear-gradient(180deg, rgba(15, 29, 51, 0.82), rgba(10, 20, 36, 0.92));
   border: 1px solid var(--line);
   box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.8);
   animation: rise 0.9s cubic-bezier(.22, 1, .36, 1) both;
 }
-/* 四角金色描边 */
 .card::before, .card::after {
   content: ""; position: absolute; width: 22px; height: 22px; border: 1px solid var(--gold);
 }
@@ -70,21 +69,32 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
 .card::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
+.lang-switch {
+  position: absolute; top: 20px; right: 24px;
+  display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+  font: 600 11px/1 var(--mono);
+}
+.lang-switch button {
+  background: transparent; border: 0; color: var(--muted); padding: 7px 11px; cursor: pointer;
+  letter-spacing: 0.06em; transition: background 0.2s, color 0.2s;
+}
+.lang-switch button.active { background: var(--gold); color: var(--bg); }
+
 .top { display: flex; align-items: center; gap: 22px; }
 .mark {
   flex: none; width: 64px; height: 64px; display: grid; place-items: center;
   border: 1px solid var(--gold-dim); outline: 1px solid var(--gold-dim); outline-offset: 4px;
-  font: 600 30px/1 var(--serif); color: var(--gold);
+  font: 600 26px/1 var(--serif); color: var(--gold);
 }
-h1 { margin: 0; font: 600 34px/1.2 var(--serif); letter-spacing: 0.18em; }
-.en { margin-top: 6px; font: 12px/1 var(--mono); letter-spacing: 0.32em; color: var(--muted); }
+h1 { margin: 0; font: 600 32px/1.2 var(--serif); letter-spacing: 0.08em; }
+.en { margin-top: 6px; font: 12px/1 var(--mono); letter-spacing: 0.28em; color: var(--muted); }
 
-.role { margin: 34px 0 0; font: 500 17px/1.6 var(--serif); color: var(--gold); letter-spacing: 0.08em; }
+.role { margin: 32px 0 0; font: 500 17px/1.6 var(--serif); color: var(--gold); letter-spacing: 0.04em; }
 .rule { height: 1px; margin: 18px 0 20px; background: linear-gradient(90deg, var(--gold-dim), transparent); }
 .lead { margin: 0; color: var(--muted); }
 .lead b { color: var(--text); font-weight: 500; }
 
-.links { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.links { list-style: none; margin: 34px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .links a {
   display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 4px 14px;
   padding: 20px 4px; border-bottom: 1px solid var(--line);
@@ -93,7 +103,7 @@ h1 { margin: 0; font: 600 34px/1.2 var(--serif); letter-spacing: 0.18em; }
 .links a:hover { background: rgba(210, 177, 122, 0.05); padding-left: 12px; }
 .no { font: 12px/1 var(--mono); color: var(--gold); letter-spacing: 0.1em; }
 .name { font: 600 17px/1.5 var(--serif); }
-.url { grid-column: 2; font: 12.5px/1.4 var(--mono); color: var(--muted); letter-spacing: 0.04em; }
+.url { grid-column: 2; font: 12.5px/1.4 var(--mono); color: var(--muted); letter-spacing: 0.02em; }
 .arrow { grid-row: 1 / span 2; grid-column: 3; color: var(--gold); transition: transform 0.3s; }
 .links a:hover .arrow { transform: translateX(4px); }
 .live {
@@ -114,11 +124,11 @@ h1 { margin: 0; font: 600 34px/1.2 var(--serif); letter-spacing: 0.18em; }
 
 @media (max-width: 560px) {
   body { padding: 24px 16px; }
-  .card { padding: 40px 22px 32px; }
+  .card { padding: 56px 22px 32px; }
   .top { gap: 16px; }
-  .mark { width: 52px; height: 52px; font-size: 24px; }
-  h1 { font-size: 27px; letter-spacing: 0.12em; }
-  .en { letter-spacing: 0.22em; }
+  .mark { width: 52px; height: 52px; font-size: 22px; }
+  h1 { font-size: 25px; }
+  .en { letter-spacing: 0.18em; }
   .live { display: flex; margin: 6px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -129,55 +139,139 @@ h1 { margin: 0; font: 600 34px/1.2 var(--serif); letter-spacing: 0.18em; }
 </head>
 <body>
 <main class="card">
+  <div class="lang-switch" role="group" aria-label="Language switch">
+    <button type="button" data-lang-btn="en" class="active">EN</button>
+    <button type="button" data-lang-btn="zh">中文</button>
+  </div>
+
   <div class="top">
-    <div class="mark" aria-hidden="true">刘</div>
+    <div class="mark" aria-hidden="true" data-i18n="mark">LX</div>
     <div>
-      <h1>刘晓东</h1>
-      <div class="en">LIU XIAODONG</div>
+      <h1 data-i18n="name">Liu Xiaodong</h1>
+      <div class="en" data-i18n="sub">CLOUD INFRASTRUCTURE</div>
     </div>
   </div>
 
-  <p class="role">Cloud Infrastructure Engineer · 云基础设施工程师</p>
+  <p class="role" data-i18n="role">Cloud Infrastructure Engineer · AWS · Terraform · Kubernetes</p>
   <div class="rule"></div>
-  <p class="lead"><b>11 years in Enterprise Networking &amp; Linux</b> (switches, routers, firewalls, VLAN/VPN, VMware). Building automated <b>AWS, Terraform, Kubernetes (GitOps)</b> &amp; observability infrastructure with real public engineering tools.</p>
+  <p class="lead" data-i18n-html="lead"><b>11 years in Enterprise Networking &amp; Linux</b> (switches, routers, firewalls, VLAN/VPN, VMware). Building automated <b>AWS, Terraform, Kubernetes (GitOps)</b> &amp; observability infrastructure with real public engineering tools.</p>
 
   <ul class="links">
     <li>
       <a href="https://cv.liuxd.dev/">
         <span class="no">01</span>
-        <span class="name">Portfolio &amp; Resume · 作品集与简历</span>
-        <span class="url">cv.liuxd.dev · Case Studies, English Resume &amp; Architecture</span>
+        <span class="name" data-i18n="l1Name">Portfolio &amp; Resume</span>
+        <span class="url" data-i18n="l1Url">cv.liuxd.dev · Case Studies, English Resume &amp; Architecture</span>
         <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
       </a>
     </li>
     <li>
       <a href="https://ops.liuxd.dev/">
         <span class="no">02</span>
-        <span class="name">Live Cloud &amp; Web3 Infra Platform<span class="live" data-live hidden><i></i><span data-live-text></span></span></span>
-        <span class="url">ops.liuxd.dev · Web3 RPC Observatory, AWS VPC Terraform Planner &amp; K8s GitOps</span>
+        <span class="name"><span data-i18n="l2Name">Live Cloud &amp; Web3 Infra Platform</span><span class="live" data-live hidden><i></i><span data-live-text></span></span></span>
+        <span class="url" data-i18n="l2Url">ops.liuxd.dev · Web3 RPC Observatory, AWS VPC Terraform Planner &amp; K8s GitOps</span>
         <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
       </a>
     </li>
     <li>
       <a href="https://cv.liuxd.dev/postmortems/">
         <span class="no">03</span>
-        <span class="name">Incident Postmortems · 真实故障复盘</span>
-        <span class="url">cv.liuxd.dev/postmortems/ · Production K8s, Networking &amp; Alerting Root-Cause Analyses</span>
+        <span class="name" data-i18n="l3Name">Incident Postmortems</span>
+        <span class="url" data-i18n="l3Url">cv.liuxd.dev/postmortems/ · Production K8s, Networking &amp; Alerting Root-Cause Analyses</span>
         <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
       </a>
     </li>
   </ul>
 
   <div class="foot">
-    <span>Open to Remote · Cloud Infra / DevOps / Web3 Infra</span>
+    <span data-i18n="foot">Open to Global Remote · Cloud Infra / DevOps / Web3 Infra</span>
     <a href="mailto:1105185454@qq.com">1105185454@qq.com</a>
   </div>
 </main>
 
 <script>
-// 平台状态：ops.liuxd.dev 每 10 分钟生成 /status.json（只对 liuxd.dev 开放跨域）。取不到就不显示，不影响页面。
-(async () => {
+const COPY = {
+  en: {
+    htmlLang: 'en',
+    title: 'Liu Xiaodong · Cloud Infrastructure Engineer',
+    mark: 'LX',
+    name: 'Liu Xiaodong',
+    sub: 'CLOUD INFRASTRUCTURE',
+    role: 'Cloud Infrastructure Engineer · AWS · Terraform · Kubernetes',
+    lead: '<b>11 years in Enterprise Networking &amp; Linux</b> (switches, routers, firewalls, VLAN/VPN, VMware). Building automated <b>AWS, Terraform, Kubernetes (GitOps)</b> &amp; observability infrastructure with real public engineering tools.',
+    l1Name: 'Portfolio & Resume',
+    l1Url: 'cv.liuxd.dev · Case Studies, English Resume & Architecture',
+    l2Name: 'Live Cloud & Web3 Infra Platform',
+    l2Url: 'ops.liuxd.dev · Web3 RPC Observatory, AWS VPC Terraform Planner & K8s GitOps',
+    l3Name: 'Incident Postmortems',
+    l3Url: 'cv.liuxd.dev/postmortems/ · Production K8s, Networking & Alerting Root-Cause Analyses',
+    foot: 'Open to Global Remote · Cloud Infra / DevOps / Web3 Infra',
+    liveOk: (a) => (typeof a === 'number' ? `Online · 7d ${a}%` : 'Online'),
+    liveStale: 'Telemetry stale',
+  },
+  zh: {
+    htmlLang: 'zh-CN',
+    title: '刘晓东 · 云基础设施工程师',
+    mark: '刘',
+    name: '刘晓东',
+    sub: 'LIU XIAODONG',
+    role: '云基础设施工程师 · AWS · Terraform · Kubernetes',
+    lead: '<b>11 年企业网络与 Linux 系统运维经验</b>（交换机、路由器、防火墙、VLAN/VPN、VMware）。专注 <b>AWS、Terraform、Kubernetes GitOps</b> 与可观测性，公网长期运行真实云基建与 Web3 实用工具平台。',
+    l1Name: '作品集与简历',
+    l1Url: 'cv.liuxd.dev · 实战案例、中英文简历与架构说明',
+    l2Name: '线上云基建与 Web3 工具平台',
+    l2Url: 'ops.liuxd.dev · Web3 RPC 实时观测站、AWS VPC Terraform 生成器、K8s GitOps',
+    l3Name: '生产环境故障复盘',
+    l3Url: 'cv.liuxd.dev/postmortems/ · K8s、网络与告警降噪真实根因分析',
+    foot: '专注远程岗位 · 云基础设施 / DevOps / Web3 基础设施',
+    liveOk: (a) => (typeof a === 'number' ? `运行中 · 7 天可用率 ${a}%` : '运行中'),
+    liveStale: '状态数据未更新',
+  },
+};
+
+let currentLang = 'en';
+let liveState = null;
+
+function renderLive() {
   const el = document.querySelector('[data-live]');
+  const textEl = document.querySelector('[data-live-text]');
+  if (!el || !textEl || !liveState) return;
+  const t = COPY[currentLang];
+  el.classList.toggle('stale', liveState.stale);
+  textEl.textContent = liveState.stale ? t.liveStale : t.liveOk(liveState.availability7d);
+  el.hidden = false;
+}
+
+function setLang(lang) {
+  currentLang = lang === 'zh' ? 'zh' : 'en';
+  const t = COPY[currentLang];
+  document.documentElement.lang = t.htmlLang;
+  document.title = t.title;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (k && t[k]) el.textContent = t[k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const k = el.getAttribute('data-i18n-html');
+    if (k && t[k]) el.innerHTML = t[k];
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === currentLang);
+  });
+  try { localStorage.setItem('liuxd_lang', currentLang); } catch {}
+  renderLive();
+}
+
+document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+  btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang-btn')));
+});
+
+try {
+  const saved = localStorage.getItem('liuxd_lang');
+  if (saved === 'zh' || saved === 'en') setLang(saved);
+} catch {}
+
+(async () => {
   try {
     const ctrl = new AbortController();
     setTimeout(() => ctrl.abort(), 5000);
@@ -185,14 +279,8 @@ h1 { margin: 0; font: 600 34px/1.2 var(--serif); letter-spacing: 0.18em; }
     if (!r.ok) return;
     const s = await r.json();
     const age = Date.now() - new Date(s.generatedAt).getTime();
-    if (!(age >= 0) || age > 60 * 60 * 1000) {
-      el.classList.add('stale');
-      el.querySelector('[data-live-text]').textContent = '状态数据未更新';
-    } else {
-      const a = typeof s.availability7d === 'number' ? ` · 7 天可用率 ${s.availability7d}%` : '';
-      el.querySelector('[data-live-text]').textContent = `运行中${a}`;
-    }
-    el.hidden = false;
+    liveState = { stale: !(age >= 0) || age > 60 * 60 * 1000, availability7d: s.availability7d };
+    renderLive();
   } catch {}
 })();
 </script>

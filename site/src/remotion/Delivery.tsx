@@ -7,10 +7,10 @@ export const H = 720;
 
 /** 四幕：起始帧与时长 */
 export const CHAPTERS = [
-  { from: 0, dur: 100, label: '提交代码' },
-  { from: 100, dur: 180, label: '自动构建' },
-  { from: 280, dur: 140, label: '滚动发布' },
-  { from: 420, dur: 180, label: '回滚演练' },
+  { from: 0, dur: 100, label: 'Git Push' },
+  { from: 100, dur: 180, label: 'CI Build' },
+  { from: 280, dur: 140, label: 'Rolling Update' },
+  { from: 420, dur: 180, label: 'Rollback Drill' },
 ] as const;
 export const DURATION = 600;
 

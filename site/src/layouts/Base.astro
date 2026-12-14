@@ -13,8 +13,8 @@ interface Props {
 const { title, description, solidNav = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
-<!doctype html>
-<html lang="zh-CN" class="no-js">
+<!DOCTYPE html>
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
-  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale" content="en_US">
   <script is:inline>document.documentElement.classList.remove('no-js')</script>
 </head>
 <body>

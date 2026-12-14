@@ -7,27 +7,26 @@ import { profile, stats, skills, journey } from '../data/site';
 
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
 const levels = [
-  { name: '熟悉', desc: '长期在工作中使用' },
-  { name: '掌握', desc: '完整做过，能讲清原理' },
-  { name: '实践', desc: '从零搭建并跑通' },
+  { name: 'Core', desc: 'Daily production ownership' },
+  { name: 'Proficient', desc: 'Built end-to-end & battle-tested' },
+  { name: 'Hands-on', desc: 'Configured & verified in labs' },
 ];
 ---
 <Base
-  title="Liu Xiaodong (刘晓东) · Cloud Infrastructure Engineer"
+  title="Liu Xiaodong · Cloud Infrastructure Engineer"
   description="Cloud Infrastructure Engineer with 11 years in Enterprise Networking & Linux. AWS, Terraform, Kubernetes GitOps, Observability, Web3 RPC Observatory, and Incident Postmortems."
 >
-  <!-- ── 首屏 ───────────────────────────────────── -->
   <section class="hero dark">
     <canvas class="scene" data-scene aria-hidden="true"></canvas>
     <div class="wrap hero-in">
       <div class="hero-text">
         <p class="kicker">Cloud Infrastructure Engineer · AWS · Terraform · Kubernetes</p>
-        <h1>11 年网络与系统底子，<br>构建<em>可复现、高可用</em>的云基础设施。</h1>
-        <p class="lead">专注公有云底座（AWS）、基础设施即代码（Terraform）、Kubernetes GitOps 交付、可观测性与底层网络排障。公网长期运行真实生产平台，对外提供 Web3 RPC 实时观测站与 AWS VPC Terraform 生成器。</p>
+        <h1>11 years in networking &amp; Linux,<br>building <em>reproducible, resilient</em> cloud infrastructure.</h1>
+        <p class="lead">Focused on AWS networking &amp; IAM, modular Terraform IaC, Kubernetes GitOps delivery, observability, and deep systems troubleshooting. Operating a live 24/7 platform hosting public Web3 RPC &amp; AWS engineering tools.</p>
         <div class="cta">
           <a class="btn btn-gold" href="/postmortems/">Incident Postmortems <Fragment set:html={arrow} /></a>
           <a class="btn btn-line" href={profile.resumeEn} target="_blank" rel="noopener">English Resume</a>
-          <a class="btn btn-line" href={profile.resumePdf} download>中文简历 PDF</a>
+          <a class="btn btn-line" href={profile.platform} target="_blank" rel="noopener">Live Tools Platform ↗</a>
         </div>
         <p class="avail"><i aria-hidden="true"></i>Open to Remote · {profile.cities.join(' / ')}</p>
       </div>
@@ -44,13 +43,12 @@ const levels = [
     </div>
   </section>
 
-  <!-- ── 交付演示 ───────────────────────────────── -->
   <section class="block" id="pipeline">
     <div class="wrap">
       <div class="head reveal">
         <p class="kicker">01 · Delivery</p>
-        <h2>从一次 git push 到上线，<br>再到一次 git revert 回滚</h2>
-        <p class="sub">这段动画演示的是我在实验环境中搭建并实际跑通的交付流程。代码合并后自动测试、构建和发布；坏版本被就绪探针拦住，用户无感知。</p>
+        <h2>From git push to rollout,<br>and one-commit git revert rollback</h2>
+        <p class="sub">Interactive walkthrough of the GitOps delivery workflow built and verified on Kubernetes. Automated CI tests and image builds on merge; readiness probes block faulty releases with zero downtime.</p>
       </div>
       <div class="player reveal">
         <PipelinePlayer client:only="react">
@@ -58,20 +56,19 @@ const levels = [
         </PipelinePlayer>
       </div>
       <ul class="facts reveal">
-        <li><b>可追溯</b>镜像 tag 采用「构建号-提交号」，线上任何版本都能对应到一次代码提交。</li>
-        <li><b>不中断</b>maxUnavailable 设为 0，加上就绪探针，新版本不健康时旧版本继续服务。</li>
-        <li><b>可回滚</b>线上状态以 Git 为准，回滚就是一次 git revert，有记录、可审计。</li>
+        <li><b>Traceable</b>Immutable buildNumber-shortSHA image tags map every live pod back to an exact Git commit.</li>
+        <li><b>Zero-Downtime</b>With maxUnavailable set to 0 and readiness probes enabled, unhealthy releases never drop live traffic.</li>
+        <li><b>Auditable Rollback</b>Cluster state is strictly declarative in Git—rolling back is a single auditable git revert.</li>
       </ul>
     </div>
   </section>
 
-  <!-- ── 项目案例 ───────────────────────────────── -->
   <section class="block cases-band" id="cases">
     <div class="wrap">
       <div class="head reveal">
         <p class="kicker">02 · Case Studies</p>
-        <h2>四个完整案例</h2>
-        <p class="sub">全部在自己搭建的虚拟机集群上从零完成。每个案例都记录了背景、做法、遇到的问题和最终结果。</p>
+        <h2>Four End-to-End Infrastructure Case Studies</h2>
+        <p class="sub">Built from scratch on multi-node Linux clusters. Each case documents architecture, implementation steps, real troubleshooting issues, and verified outcomes.</p>
       </div>
       <div class="cases">
         {cases.map((c) => (
@@ -83,29 +80,28 @@ const levels = [
             <h3>{c.title}</h3>
             <p>{c.summary}</p>
             <ul class="chips">{c.chips.map((t) => <li>{t}</li>)}</ul>
-            <span class="more">阅读案例 <Fragment set:html={arrow} /></span>
+            <span class="more">Read Case Study <Fragment set:html={arrow} /></span>
           </a>
         ))}
       </div>
       <a class="live reveal" href="https://ops.liuxd.dev" target="_blank" rel="noopener">
         <div>
-          <span class="tag mono">Production · 长期运行 · 公开真实工具与代码</span>
-          <h3>线上云基建与 Web3 实用平台 · ops.liuxd.dev</h3>
-          <p>在公网云服务器上用 k3s + Argo CD 长期运行的生产平台：对外提供「Web3 Public RPC &amp; AI API 实时观测站」（真实探测区块 Sync Lag 抓假活）与「AWS VPC 子网规划 &amp; Terraform HCL 生成器」；底层具备 3～4 分钟 GitOps 发布、1 分钟 git revert 回滚、零公网暴露控制面、告警依赖抑制、每日 R2 加密备份及带安全护栏的 AIOps 值班系统。</p>
+          <span class="tag mono">Production · Running 24/7 · Open Source</span>
+          <h3>Live Cloud &amp; Web3 Infrastructure Platform · ops.liuxd.dev</h3>
+          <p>Self-managed k3s + Argo CD production cluster hosting real public tools: Web3 Public RPC &amp; AI API Real-Time Observatory (detecting silent block-height Sync Lag) and AWS VPC Subnet Planner &amp; Terraform Generator—backed by zero-exposure SSH-tunneled dashboards, Alertmanager inhibition, daily encrypted R2 backups, and guardrailed AIOps triage.</p>
           <ul class="chips">{['AWS VPC / Terraform', 'k3s / Argo CD', 'GitHub Actions', 'Prometheus / Blackbox', 'Web3 RPC Probe', 'Guardrailed AIOps'].map((t) => <li>{t}</li>)}</ul>
         </div>
-        <span class="more">访问平台 <Fragment set:html={arrow} /></span>
+        <span class="more">Visit Platform <Fragment set:html={arrow} /></span>
       </a>
     </div>
   </section>
 
-  <!-- ── 能力 ───────────────────────────────────── -->
   <section class="block" id="skills">
     <div class="wrap">
       <div class="head reveal">
         <p class="kicker">03 · Capabilities</p>
-        <h2>能力与熟练程度</h2>
-        <p class="sub">按实际经验如实标注，面试时每一项都可以展开讲。</p>
+        <h2>Technical Stack &amp; Proficiency</h2>
+        <p class="sub">Honest assessment grounded in production ownership and verified hands-on labs.</p>
       </div>
       <div class="legend reveal">
         {levels.map((l) => <span><i data-level={l.name}></i><b>{l.name}</b>{l.desc}</span>)}
@@ -122,13 +118,12 @@ const levels = [
     </div>
   </section>
 
-  <!-- ── 经历 ───────────────────────────────────── -->
   <section class="block journey-band" id="journey">
     <div class="wrap journey">
       <div class="head reveal">
         <p class="kicker">04 · Experience</p>
-        <h2>经历</h2>
-        <p class="sub">从工厂机房里的 IT 运维，到用代码管理基础设施。</p>
+        <h2>Career Journey</h2>
+        <p class="sub">From 11 years of hands-on enterprise networking &amp; Linux operations to cloud-native infrastructure as code.</p>
       </div>
       <ol class="timeline reveal">
         {journey.map((j) => (
@@ -255,18 +250,18 @@ const levels = [
   .legend span { display: inline-flex; align-items: center; gap: 8px; }
   .legend b { color: var(--ink); font-weight: 600; }
   .legend i { width: 28px; height: 4px; border-radius: 2px; background: var(--rule); }
-  .legend i[data-level='熟悉'] { background: linear-gradient(90deg, var(--ink) 100%, var(--rule) 0); }
-  .legend i[data-level='掌握'] { background: linear-gradient(90deg, var(--ink) 66%, var(--rule) 0); }
-  .legend i[data-level='实践'] { background: linear-gradient(90deg, var(--ink) 33%, var(--rule) 0); }
+  .legend i[data-level='Core'] { background: linear-gradient(90deg, var(--ink) 100%, var(--rule) 0); }
+  .legend i[data-level='Proficient'] { background: linear-gradient(90deg, var(--ink) 66%, var(--rule) 0); }
+  .legend i[data-level='Hands-on'] { background: linear-gradient(90deg, var(--ink) 33%, var(--rule) 0); }
   .skills { margin: 0; border-top: 1px solid var(--ink); }
-  .skill { display: grid; grid-template-columns: 180px 1fr 96px; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .skill { display: grid; grid-template-columns: 200px 1fr 120px; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule); }
   .skill dt { font: 600 17px var(--serif); }
   .skill dd { margin: 0; color: var(--ink-2); font-size: 15px; }
   .lv { justify-self: end; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted) !important; }
   .lv::before { content: ""; width: 48px; height: 4px; border-radius: 2px; background: var(--rule); }
-  .lv[data-level='熟悉']::before { background: linear-gradient(90deg, var(--ink) 100%, var(--rule) 0); }
-  .lv[data-level='掌握']::before { background: linear-gradient(90deg, var(--ink) 66%, var(--rule) 0); }
-  .lv[data-level='实践']::before { background: linear-gradient(90deg, var(--ink) 33%, var(--rule) 0); }
+  .lv[data-level='Core']::before { background: linear-gradient(90deg, var(--ink) 100%, var(--rule) 0); }
+  .lv[data-level='Proficient']::before { background: linear-gradient(90deg, var(--ink) 66%, var(--rule) 0); }
+  .lv[data-level='Hands-on']::before { background: linear-gradient(90deg, var(--ink) 33%, var(--rule) 0); }
 
   /* 经历 */
   .journey-band { background: var(--card); border-top: 1px solid var(--rule); }

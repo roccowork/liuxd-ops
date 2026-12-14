@@ -9,10 +9,10 @@ interface Props { c: Case; next: Case }
 const { c, next } = Astro.props;
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
 ---
-<Base title={`${c.title} · 刘晓东`} description={c.summary} solidNav>
+<Base title={`${c.title} · Liu Xiaodong`} description={c.summary} solidNav>
   <header class="top dark">
     <div class="wrap">
-      <a class="back" href="/#cases">← 全部案例</a>
+      <a class="back" href="/#cases">← All Case Studies</a>
       <div class="meta">
         <span class="no serif">{c.no}</span>
         <span class="tag mono">{c.tag}</span>
@@ -26,12 +26,12 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   <div class="wrap body">
     <article>
       <section>
-        <h2>背景与目标</h2>
+        <h2>Background &amp; Goals</h2>
         {c.background.map((p) => <p>{p}</p>)}
       </section>
 
       <section>
-        <h2>架构</h2>
+        <h2>Architecture</h2>
         <div class="lanes">
           {c.lanes.map((lane) => (
             <div class="lane">
@@ -50,7 +50,7 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </section>
 
       <section>
-        <h2>关键做法</h2>
+        <h2>Key Implementation</h2>
         <ol class="steps">
           {c.steps.map((s, i) => (
             <li>
@@ -62,14 +62,14 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </section>
 
       <section>
-        <h2>遇到的问题</h2>
+        <h2>Issues &amp; Root Causes</h2>
         <div class="issues">
           {c.issues.map((x) => (
             <div class="issue">
               <p class="sym">{x.symptom}</p>
               <dl>
-                <dt>原因</dt><dd>{x.cause}</dd>
-                <dt>解决</dt><dd>{x.fix}</dd>
+                <dt>Cause</dt><dd>{x.cause}</dd>
+                <dt>Fix</dt><dd>{x.fix}</dd>
               </dl>
             </div>
           ))}
@@ -77,18 +77,18 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </section>
 
       <section>
-        <h2>结果</h2>
+        <h2>Outcomes</h2>
         <ul class="results">{c.results.map((r) => <li>{r}</li>)}</ul>
       </section>
     </article>
 
     <aside>
       <div class="side">
-        <h2 class="side-h">技术栈</h2>
+        <h2 class="side-h">TECH STACK</h2>
         <ul class="stack">{c.stack.map((t) => <li>{t}</li>)}</ul>
         {c.links && (
           <>
-            <h2 class="side-h">公开代码</h2>
+            <h2 class="side-h">SOURCE CODE</h2>
             <ul class="links">
               {c.links.map((l) => (
                 <li><a href={l.href} target="_blank" rel="noopener">{l.label}<small class="mono">{l.href.replace('https://', '')}</small></a></li>
@@ -97,7 +97,7 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
           </>
         )}
         <a class="next" href={`/cases/${next.slug}/`}>
-          <small>下一个案例</small>
+          <small>Next Case Study</small>
           <b>{next.title}</b>
           <Fragment set:html={arrow} />
         </a>
