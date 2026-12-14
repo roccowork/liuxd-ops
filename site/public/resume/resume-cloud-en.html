@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liu Xiaodong — Cloud Infrastructure Engineer</title>
+<style>
+@page { size: A4; margin: 12mm 14mm; }
+:root { --ink: #0f172a; --muted: #475569; --line: #cbd5e1; --accent: #0f766e; --bg: #f8fafc; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 9.8pt/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff; }
+.sheet { max-width: 820px; margin: 0 auto; padding: 24px 28px; }
+.toolbar { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 14px; }
+.toolbar button, .toolbar a { font: 600 12px/1 sans-serif; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; text-decoration: none; }
+.toolbar button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media print { .sheet { padding: 0; max-width: none; } .toolbar { display: none; } }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+h1 { margin: 0; font-size: 20pt; letter-spacing: 0.4px; }
+.role { margin-top: 4px; font-size: 11pt; font-weight: 700; color: var(--accent); }
+.contact { text-align: right; font-size: 8.8pt; color: var(--muted); line-height: 1.6; }
+.contact a { color: var(--accent); text-decoration: none; }
+h2 { font-size: 10.8pt; text-transform: uppercase; letter-spacing: 0.8px; margin: 13px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line); color: var(--ink); }
+ul { margin: 0; padding-left: 16px; }
+li { margin: 2.5px 0; }
+.skills { display: grid; grid-template-columns: 150px 1fr; gap: 3px 10px; font-size: 9.2pt; }
+.skills dt { font-weight: 700; color: var(--accent); }
+.skills dd { margin: 0; }
+.item { margin-bottom: 9px; break-inside: avoid; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.head h3 { margin: 0; font-size: 10.2pt; }
+.meta { font-size: 8.8pt; color: var(--muted); white-space: nowrap; font-family: ui-monospace, Consolas, monospace; }
+.stack { font-size: 8.5pt; color: var(--accent); margin: 2px 0 4px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="toolbar">
+    <a href="/">← Back to Portfolio</a>
+    <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <header>
+    <div>
+      <h1>Liu Xiaodong</h1>
+      <div class="role">Cloud Infrastructure Engineer · AWS · Terraform · Kubernetes</div>
+    </div>
+    <div class="contact">
+      Remote (UTC+8) · Open to Global Remote<br>
+      <a href="mailto:1105185454@qq.com">1105185454@qq.com</a> · <a href="https://liuxd.dev">liuxd.dev</a><br>
+      <a href="https://ops.liuxd.dev">ops.liuxd.dev</a> · <a href="https://github.com/roccowork">github.com/roccowork</a>
+    </div>
+  </header>
+
+  <h2>Summary</h2>
+  <ul>
+    <li><b>11+ years in Enterprise Networking &amp; Linux Infrastructure</b>: Hands-on ownership of switches, routers, firewalls, VLAN/VPN segmentation, VMware virtualization, and Linux servers for a 500-employee manufacturing enterprise.</li>
+    <li><b>Production Kubernetes, GitOps &amp; Observability</b>: Independently built and operate a 24/7 K3s + Argo CD platform serving real public Cloud &amp; Web3 engineering tools, with Prometheus/Grafana alerting, zero-exposure control-plane hardening, and encrypted off-site backups.</li>
+    <li><b>Cloud &amp; IaC Transition</b>: Deepening AWS (VPC, IAM, EC2, ALB, RDS, S3), Terraform modular IaC, GitHub Actions CI/CD, and FinOps cost governance, leveraging Python/Bash automation and guardrailed AIOps for rapid incident triage.</li>
+  </ul>
+
+  <h2>Core Technical Skills</h2>
+  <dl class="skills">
+    <dt>Networking &amp; Security</dt><dd>TCP/IP, DNS, TLS, VLAN/VPN, Firewalls, UFW/iptables, Reverse Proxy (Traefik/Nginx), SSH Tunneling, fail2ban, Least-Privilege IAM</dd>
+    <dt>Cloud &amp; IaC</dt><dd>AWS (VPC, IAM, EC2, ALB, S3, RDS, Route53), Terraform (Modules, Remote State, Drift Detection), Ansible (Roles, Vault)</dd>
+    <dt>Containers &amp; K8s</dt><dd>Kubernetes (k3s, kubeadm, EKS concepts), Docker (Multi-Stage Builds), Helm, Kustomize, RBAC, Ingress, Readiness/Liveness Probes</dd>
+    <dt>CI/CD &amp; GitOps</dt><dd>GitHub Actions, Argo CD (Declarative Sync &amp; Git Revert Rollbacks), Jenkins Pipeline</dd>
+    <dt>Observability &amp; DR</dt><dd>Prometheus, PromQL, Grafana, Alertmanager (Inhibition &amp; Deduplication), Blackbox Exporter, Loki, restic Encrypted Backups (Cloudflare R2)</dd>
+    <dt>Scripting &amp; AIOps</dt><dd>Python (FastAPI, httpx, pytest), Bash, Function-Calling Incident Triage Agent with Read-Only RBAC &amp; Human-in-the-Loop Approval</dd>
+  </dl>
+
+  <h2>Selected Infrastructure Projects</h2>
+
+  <div class="item">
+    <div class="head">
+      <h3>Live Cloud &amp; Web3 Infrastructure Tools Platform (ops.liuxd.dev)</h3>
+      <span class="meta">2026.10 – Present</span>
+    </div>
+    <div class="stack">Kubernetes (k3s) · Argo CD · GitHub Actions · Prometheus · Blackbox · Python · Terraform HCL</div>
+    <ul>
+      <li><b>Web3 RPC &amp; AI API Real-Time Observatory</b>: Built a zero-cost async probe engine monitoring 20 public EVM/Solana RPCs and AI/Cloud APIs every 2 minutes, querying live <code>eth_blockNumber</code>/<code>getSlot</code> to detect silent block-height Sync Lag and exposing a read-only public JSON API.</li>
+      <li><b>AWS VPC Subnet Planner &amp; Terraform Generator</b>: Engineered a deterministic CIDR allocator accounting for AWS's 5 reserved IPs per subnet, FinOps NAT Gateway cost trade-offs (Single vs Multi-AZ), EKS load-balancer tags, and downloadable Terraform HCL.</li>
+      <li><b>Production GitOps &amp; Zero-Exposure Hardening</b>: Automated CI builds and Argo CD deployments (3–4 min release, ~1 min <code>git revert</code> rollback); removed public Ingress for Argo CD and Grafana (SSH Tunnel only); implemented Alertmanager upstream inhibition to eliminate alert storms; automated daily encrypted restic backups to Cloudflare R2.</li>
+      <li><b>Guardrailed AIOps Incident Triage</b>: Developed a read-only K8s diagnostic agent with namespace allowlists, log redaction, and Telegram Human-in-the-Loop approval for high-risk actions, validated against a 21-scenario fault-injection eval suite.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="head">
+      <h3>Linux, Automation &amp; Kubernetes Lab Portfolio (16 Verified Projects)</h3>
+      <span class="meta">2026.09 – 2026.10</span>
+    </div>
+    <div class="stack">Ubuntu · Ansible · Docker · kubeadm · MySQL Replication · Prometheus · Jenkins · Argo CD</div>
+    <ul>
+      <li>Built end-to-end automation labs covering Linux hardening, idempotent Ansible roles, MySQL primary-replica failover &amp; PITR recovery, Nginx load balancing, Prometheus/Loki monitoring, and zero-downtime Kubernetes rollouts with documented failure drills.</li>
+    </ul>
+  </div>
+
+  <h2>Professional Experience</h2>
+  <div class="item">
+    <div class="head">
+      <h3>IT &amp; Network Infrastructure Engineer — Shandong Huijin Color Steel Co., Ltd.</h3>
+      <span class="meta">2013 – 2024 (11 Years)</span>
+    </div>
+    <ul>
+      <li>Solely managed enterprise networking (switches, routers, firewalls, VLAN segmentation, VPNs), 3-host VMware virtualization cluster, ~100 endpoints, and ERP infrastructure for a 500-person manufacturing facility.</li>
+      <li>Diagnosed and resolved physical-to-application network, DNS, and server bottlenecks, maintaining stable day-to-day production operations.</li>
+      <li>Automated repetitive ERP bill-of-materials creation and telecom billing reconciliation using Python scripts, eliminating hours of manual data entry.</li>
+    </ul>
+  </div>
+
+  <h2>Certifications &amp; Incident Postmortems</h2>
+  <ul>
+    <li><b>Incident Postmortems</b>: Published 3 sanitized production postmortems at <a href="https://cv.liuxd.dev/postmortems/">cv.liuxd.dev/postmortems/</a> (Kustomize 256KB ConfigMap limit, Alertmanager dependency inhibition, and kube-proxy PREROUTING vs UFW analysis).</li>
+    <li><b>Credentials</b>: IBM Data Analyst Professional Certificate (2026); currently preparing for AWS Solutions Architect Associate (SAA) &amp; HashiCorp Terraform Associate.</li>
+  </ul>
+</div>
+</body>
+</html>

@@ -5,7 +5,7 @@ interface Props { solid?: boolean }
 const { solid = false } = Astro.props;
 const links = [
   { href: '/#cases', label: '项目案例' },
-  { href: '/#pipeline', label: '交付演示' },
+  { href: '/postmortems/', label: 'Postmortems' },
   { href: '/#skills', label: '能力' },
   { href: '/#journey', label: '经历' },
   { href: '/#contact', label: '联系' },
@@ -15,7 +15,7 @@ const links = [
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="刘晓东 · 首页">
       <span class="mark" aria-hidden="true">刘</span>
-      <span class="who"><b>{profile.name}</b><small class="mono">OPS AUTOMATION</small></span>
+      <span class="who"><b>{profile.name}</b><small class="mono">CLOUD INFRASTRUCTURE</small></span>
     </a>
     <nav aria-label="主导航">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}

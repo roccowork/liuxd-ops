@@ -1,0 +1,237 @@
+---
+import Base from '../../layouts/Base.astro';
+import { profile } from '../../data/site';
+
+interface Postmortem {
+  id: string;
+  date: string;
+  severity: string;
+  title: string;
+  tags: string[];
+  summary: string;
+  impact: string;
+  rootCause: string;
+  resolution: string;
+  prevention: string[];
+}
+
+const POSTMORTEMS: Postmortem[] = [
+  {
+    id: 'PM-001',
+    date: '2026-11-05',
+    severity: 'SEV-2',
+    title: 'Argo CD Sync Failure Due to Kustomize ConfigMap Exceeding 256KB Annotation Limit',
+    tags: ['Kubernetes', 'Argo CD', 'Kustomize', 'CI Guardrails'],
+    summary:
+      'After adding new monitoring modules to a Kustomize-managed workload, Argo CD sync failed repeatedly and the pod remained stuck in Init while the previous ConfigMap could not be updated.',
+    impact:
+      'Automated Telegram assistant and private monitoring collectors were offline during the failed sync window; public portfolio and core Prometheus alerting remained unaffected.',
+    rootCause:
+      'All application files were bundled into a single Kustomize ConfigMap (~250KB). Because Argo CD uses client-side kubectl apply by default, Kubernetes serialized the full manifest into the metadata.annotations["kubectl.kubernetes.io/last-applied-configuration"] field, exceeding the hard 256KB annotation ceiling after JSON escaping.',
+    resolution:
+      'Split the monolithic ConfigMap into multiple smaller ConfigMaps mounted into the same directory via a Kubernetes projected volume, terminated the stuck Argo CD Terminating operation state, and re-synced cleanly.',
+    prevention: [
+      'Enforced a strict 150KB per-ConfigMap ceiling via automated pytest CI checks (test_kustomization.py) before merge.',
+      'Verified every new file on disk is mapped in kustomization.yaml and mounted in the Deployment projected volume.',
+      'Documented the Argo CD stuck-operation recovery command in the operational runbook.',
+    ],
+  },
+  {
+    id: 'PM-002',
+    date: '2026-12-13',
+    severity: 'SEV-3',
+    title: 'Eliminating Alert Fatigue via Upstream Dependency Inhibition & Wait-Window Tuning',
+    tags: ['Prometheus', 'Alertmanager', 'Observability', 'Networking'],
+    summary:
+      'Transient international routing blips and deployment rollouts triggered cascading false-positive pages across downstream probes, repeating every 4 hours and causing alert fatigue.',
+    impact:
+      'On-call Telegram channel received repetitive noise alerts for healthy downstream nodes whenever the host egress path briefly degraded, obscuring real actionable incidents.',
+    rootCause:
+      'Two compounding issues: (1) instant probe/Argo/backup checks had no Prometheus "for" stabilization window, firing on single-second blips; (2) Alertmanager lacked inhibition rules linking host egress health to downstream node reachability, and repeat_interval was set to 4h.',
+    resolution:
+      'Removed unbuffered duplicate checks in favor of Prometheus rules with explicit "for" durations, added Alertmanager inhibition rules so OutboundDegraded suppresses downstream node alerts, and tuned repeat_interval to 24h for persistent non-critical alerts.',
+    prevention: [
+      'Standardized alert severity routing: transient pending alerts are hidden from active pages and recorded only as recovered history.',
+      'Separated upstream network degradation from downstream target failure using explicit Alertmanager inhibit_rules.',
+      'Added human-readable Chinese/English summaries to alert annotations for faster triage on mobile.',
+    ],
+  },
+  {
+    id: 'PM-003',
+    date: '2026-11-25',
+    severity: 'Security Hardening',
+    title: 'Zero-Exposure Control Plane Hardening & Debugging NodePort Bypassing UFW via kube-proxy',
+    tags: ['Linux Security', 'UFW / iptables', 'Traefik', 'SSH Tunnel'],
+    summary:
+      'During a production security audit of a single-node K3s cluster, external port scans revealed Traefik healthCheckNodePort (32517) remained reachable from the internet despite UFW default-deny rules.',
+    impact:
+      'No compromise occurred, as the port only served a read-only health check endpoint, but the finding highlighted a common Kubernetes-on-Linux firewall blind spot and exposed management UIs.',
+    rootCause:
+      'Setting externalTrafficPolicy: Local on Traefik (to preserve real client IPs for rate limiting and analytics) caused kube-proxy to insert iptables NAT PREROUTING rules that execute before UFW INPUT filter chains, bypassing host-level UFW blocks.',
+    resolution:
+      'Removed public Ingress routes for Argo CD and Grafana completely (returning 404 externally) and moved all management access to encrypted SSH LocalForward tunnels; hardened SSH to key-only on a non-standard port with fail2ban and verified Kubelet/API/Node Exporter ports were unreachable externally.',
+    prevention: [
+      'Adopted zero public exposure for internal control-plane dashboards (SSH Tunnel / private VPN only).',
+      'Audited all Kubernetes Secrets to enforce least-privilege read-only IAM/API tokens with scoped permissions.',
+      'Documented the kube-proxy PREROUTING vs UFW rule precedence in the cluster hardening runbook for cloud Security Group enforcement.',
+    ],
+  },
+];
+---
+
+<Base
+  title={`Incident Postmortems · ${profile.nameEn}`}
+  description="Real production incident postmortems covering Kubernetes ConfigMap limits, Prometheus alert inhibition, and Linux iptables/UFW security hardening."
+  solidNav={true}
+>
+  <section class="pm-hero dark">
+    <div class="wrap">
+      <p class="kicker">Real Production Engineering · Blameless Postmortems</p>
+      <h1>Incident Postmortems &amp; Root-Cause Analyses</h1>
+      <p class="lead">
+        Sanitized real-world incidents and security audits from my live Kubernetes &amp; networking infrastructure.
+        Every issue is documented with impact, root cause, resolution, and automated guardrails to prevent recurrence.
+      </p>
+    </div>
+  </section>
+
+  <section class="block pm-body">
+    <div class="wrap pm-list">
+      {POSTMORTEMS.map((pm) => (
+        <article class="pm-card" id={pm.id.toLowerCase()}>
+          <div class="pm-meta">
+            <span class="pm-id mono">{pm.id}</span>
+            <span class="pm-sev mono">{pm.severity}</span>
+            <span class="pm-date mono">{pm.date}</span>
+          </div>
+          <h2>{pm.title}</h2>
+          <ul class="pm-tags">
+            {pm.tags.map((t) => <li>{t}</li>)}
+          </ul>
+          <div class="pm-grid">
+            <div>
+              <h3>Summary &amp; Impact</h3>
+              <p>{pm.summary}</p>
+              <p class="pm-sub"><b>Impact:</b> {pm.impact}</p>
+            </div>
+            <div>
+              <h3>Root Cause</h3>
+              <p>{pm.rootCause}</p>
+            </div>
+            <div>
+              <h3>Resolution</h3>
+              <p>{pm.resolution}</p>
+            </div>
+            <div>
+              <h3>Automated Prevention</h3>
+              <ul>
+                {pm.prevention.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pm-hero {
+    padding: 132px 0 64px;
+    background: var(--navy-950);
+    color: var(--on-dark);
+  }
+  .pm-hero h1 {
+    margin: 14px 0 18px;
+    font: 600 clamp(28px, 4vw, 44px)/1.2 var(--serif);
+    color: #fff;
+  }
+  .pm-hero .lead {
+    max-width: 720px;
+    color: var(--on-dark-2);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .pm-body {
+    padding: 64px 0 96px;
+    background: #f6f8fb;
+  }
+  .pm-list {
+    display: grid;
+    gap: 28px;
+  }
+  .pm-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 32px;
+    box-shadow: 0 10px 30px -20px rgba(10, 20, 36, 0.25);
+  }
+  .pm-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    color: #64748b;
+  }
+  .pm-id {
+    color: var(--navy-950);
+    font-weight: 700;
+  }
+  .pm-sev {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .pm-card h2 {
+    margin: 12px 0 14px;
+    font: 600 22px/1.35 var(--serif);
+    color: #0f172a;
+  }
+  .pm-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+  }
+  .pm-tags li {
+    font: 500 12px/1 var(--mono);
+    background: #f1f5f9;
+    color: #334155;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+  .pm-grid {
+    display: grid;
+    gap: 20px 28px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .pm-grid h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f766e;
+  }
+  .pm-grid p,
+  .pm-grid li {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #334155;
+  }
+  .pm-sub {
+    margin-top: 8px;
+  }
+  .pm-grid ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+  }
+</style>
